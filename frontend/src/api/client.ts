@@ -109,9 +109,10 @@ apiClient.interceptors.response.use(
     }
 
     try {
+      const baseURL = (import.meta.env['VITE_API_URL'] as string | undefined) ?? '/api/v1';
       const response = await axios.post<{
         data: { accessToken: string; refreshToken: string };
-      }>('/api/v1/auth/refresh', { refreshToken });
+      }>(`${baseURL}/auth/refresh`, { refreshToken });
 
       const { accessToken: newAccessToken, refreshToken: newRefreshToken } = response.data.data;
 
