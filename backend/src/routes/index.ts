@@ -8,6 +8,7 @@ import appointmentRouter, {
 } from '../modules/appointments/appointment.router.js';
 import { prescriptionRouter } from '../modules/prescriptions/prescription.router.js';
 import { adminRouter } from '../modules/admin/admin.router.js';
+import { dashboardRouter } from '../modules/dashboard/dashboard.router.js';
 
 // ─────────────────────────────────────────────────────────────
 // Root API Router — /api/v1
@@ -33,6 +34,7 @@ apiRouter.use('/admin/appointments', adminAppointmentRouter);
 // Prescriptions & Admin management
 apiRouter.use('/prescriptions', prescriptionRouter);
 apiRouter.use('/admin', adminRouter);
+apiRouter.use('/dashboard', dashboardRouter);
 
 export { apiRouter };
 
