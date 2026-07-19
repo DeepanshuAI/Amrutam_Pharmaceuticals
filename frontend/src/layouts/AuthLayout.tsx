@@ -13,9 +13,10 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({ children }) => {
         <div className="mx-auto w-full max-w-sm lg:w-96">
           <div className="mb-8">
             <Link to="/" className="inline-flex items-center space-x-2">
-              <span className="h-10 w-10 flex items-center justify-center rounded-xl bg-brand-600 shadow-md">
-                <svg className="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 9.172V5L8 4z" />
+              <span className="h-10 w-10 flex items-center justify-center rounded-xl bg-emerald-600 shadow-md">
+                <svg className="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="currentColor" fillOpacity="0.2" />
+                  <path d="M12 8v8M8 12h8" strokeWidth="2.5" />
                 </svg>
               </span>
               <span className="text-xl font-bold text-slate-800 tracking-tight">Amrutam</span>
