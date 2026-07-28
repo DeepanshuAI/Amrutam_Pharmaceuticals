@@ -1,110 +1,383 @@
-# Amrutam Telemedicine Platform
+# 🩺 Amrutam Telemedicine Platform
 
-Amrutam is a production-grade, highly scalable telemedicine platform. It integrates secure identity verification, detailed doctor profiling, automated availability slot schedulers, and a highly concurrent, idempotent appointment booking engine.
+<div align="center">
+
+![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-22-339933?style=for-the-badge&logo=node.js&logoColor=white)
+![Express](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql)
+![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=for-the-badge&logo=prisma)
+![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript)
+
+**A production-grade full-stack telemedicine platform built with React, Node.js, Express, PostgreSQL, Prisma, Redis, and TypeScript.**
+
+Secure authentication • Doctor verification • High-concurrency booking engine • Role-based access • Dockerized deployment
+
+[Live Demo](#) • [Documentation](#) • [Architecture](#architecture) • [API](#api-overview)
+
+</div>
 
 ---
 
-## 1. Project Features
+# 📖 Overview
 
-- **Identity & RBAC**: Authenticated registration/login with 3 user roles (`PATIENT`, `DOCTOR`, `ADMIN`).
-- **Security**: JWT tokens rotation, password hashing (`bcrypt`), and account lockouts on brute-force attempts.
-- **Doctor Profiles & Directory**: Verified doctor profiles (admin verification flow), keyword search, and filters.
-- **Booking Engine**: Highly concurrent `FOR UPDATE NOWAIT` slot row-locks, idempotency cache lookup, and automatic 10-minute reservation timeouts.
-- **Observability**: Structured logs, correlation IDs, health endpoint checks.
-- **Responsive UI**: Glassmorphic dashboard screens, checkout forms, timers, and charts.
+Amrutam is a modern telemedicine platform designed to simulate production-level healthcare software architecture.
+
+The platform enables patients to securely discover verified doctors, schedule appointments, manage bookings, and interact through a scalable backend architecture while administrators verify doctors and oversee the platform.
+
+Unlike a typical CRUD project, this application focuses on real-world backend engineering concepts including concurrency control, idempotent requests, reservation expiration, role-based authorization, structured logging, and containerized deployment.
 
 ---
 
-## 2. Tech Stack
+# ✨ Features
 
-### Frontend
-- React 19 (SPA)
+## 🔐 Authentication & Security
+
+- JWT Authentication
+- Refresh Token Rotation
+- Secure Password Hashing (bcrypt)
+- Account Lockout Protection
+- Role-Based Authorization (Patient • Doctor • Admin)
+
+---
+
+## 👨‍⚕️ Doctor Management
+
+- Doctor Registration
+- Admin Verification Workflow
+- Professional Profile Management
+- Doctor Directory
+- Search & Filtering
+
+---
+
+## 📅 Appointment Booking
+
+- Concurrent Booking Engine
+- PostgreSQL Row-Level Locking
+- Idempotent Booking Requests
+- Reservation Timeout System
+- Slot Availability Management
+
+---
+
+## 📊 Admin Features
+
+- Doctor Verification
+- User Management
+- Platform Monitoring
+
+---
+
+## 📈 Observability
+
+- Structured Logging
+- Correlation IDs
+- Health Check Endpoints
+- Error Monitoring
+
+---
+
+## 🎨 Frontend
+
+- Responsive Dashboard
+- Glassmorphism UI
+- Appointment Timers
+- Checkout Forms
+- Charts & Statistics
+
+---
+
+# 🏗 Architecture
+
+```
+                    React + Vite
+                          │
+                          │
+                   Axios REST API
+                          │
+                          ▼
+                 Express.js Backend
+                          │
+        ┌─────────────────┼──────────────────┐
+        │                 │                  │
+        ▼                 ▼                  ▼
+     PostgreSQL        Redis             BullMQ
+        │
+        ▼
+     Prisma ORM
+```
+
+---
+
+# 🛠 Tech Stack
+
+## Frontend
+
+- React 19
 - TypeScript
 - Vite
 - Tailwind CSS
-- React Router (v7)
-- TanStack Query (v5)
-- Axios & React Hook Form
-- Lucide React Icons
-
-### Backend
-- Node.js & Express.js
-- TypeScript
-- PostgreSQL & Prisma ORM
-- Redis & BullMQ (for expiration timers)
-- JWT (`jsonwebtoken` & `bcrypt`)
-- Pino Logger (structured logs)
-- Zod (payload validation)
+- React Router v7
+- TanStack Query
+- Axios
+- React Hook Form
+- Lucide Icons
 
 ---
 
-## 3. Folder Structure
+## Backend
+
+- Node.js
+- Express.js
+- TypeScript
+- Prisma ORM
+- PostgreSQL
+- Redis
+- BullMQ
+- JWT
+- bcrypt
+- Zod
+- Pino Logger
+
+---
+
+# 🚀 Technical Highlights
+
+✔ Modular Architecture
+
+✔ Repository-Service Pattern
+
+✔ JWT Authentication
+
+✔ Role-Based Access Control
+
+✔ PostgreSQL
+
+✔ Prisma ORM
+
+✔ Redis Cache
+
+✔ BullMQ Queue Processing
+
+✔ Request Validation with Zod
+
+✔ Docker Support
+
+✔ Structured Logging
+
+✔ Health Monitoring
+
+✔ High-Concurrency Booking
+
+✔ Idempotent APIs
+
+---
+
+# 📂 Project Structure
 
 ```
 amrutam/
-├── backend/            # Express REST API codebase
+│
+├── backend/
 │   ├── src/
-│   │   ├── config/     # Database, env variables, logger config
-│   │   ├── middleware/ # Auth, rate limit, error handler, idempotency
-│   │   ├── modules/    # Module domain routes, service, repo layers
-│   │   ├── services/   # Caching, queues, notifications
-│   │   └── app.ts      # Server initializer
-│   ├── prisma/         # Prisma migrations and schema
+│   │   ├── config/
+│   │   ├── middleware/
+│   │   ├── modules/
+│   │   ├── services/
+│   │   └── app.ts
+│   │
+│   ├── prisma/
 │   └── tests/
-├── frontend/           # React SPA Client codebase
+│
+├── frontend/
 │   ├── src/
-│   │   ├── api/        # Axios API clients
-│   │   ├── components/ # Shared UI & layout components
-│   │   ├── pages/      # Patient, Doctor, and Admin screens
-│   │   └── App.tsx     # Route definitions
+│   │   ├── api/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   └── App.tsx
+│   │
 │   └── public/
-├── docs/               # Architecture documents and sequences
-├── docker-compose.yml  # Dev/Production multi-container orchestration
+│
+├── docs/
+│
+├── docker-compose.yml
+│
 └── README.md
 ```
 
 ---
 
-## 4. Local Setup & Commands
+# 🔌 API Overview
 
-### Backend Setup
-1. Copy env example and configure variables:
-   ```bash
-   cd backend
-   cp .env.example .env
-   ```
-2. Install dependencies & generate client:
-   ```bash
-   npm install
-   npx prisma migrate dev --name init
-   npx prisma generate
-   ```
-3. Run services:
-   ```bash
-   npm run dev        # Development mode (reload active)
-   npm run build      # Compile production build
-   npm run start      # Run production build
-   npm run test       # Run integration test suites
-   ```
+## Authentication
 
-### Frontend Setup
-1. Install dependencies:
-   ```bash
-   cd frontend
-   npm install
-   ```
-2. Run Vite dev server:
-   ```bash
-   npm run dev        # Runs on http://localhost:5173
-   npm run build      # Produces optimized dist/ folder
-   ```
+```
+POST /auth/register
+
+POST /auth/login
+
+POST /auth/refresh
+```
 
 ---
 
-## 5. Deployment with Docker
+## Doctors
 
-Start the complete application stack (PostgreSQL + Redis + Backend API + Frontend Served via Nginx) locally with:
+```
+GET /doctors
+
+GET /doctors/:id
+
+PUT /doctor/profile
+
+PATCH /doctor/verify
+```
+
+---
+
+## Appointments
+
+```
+POST /appointments
+
+GET /appointments
+
+PATCH /appointments/:id
+
+DELETE /appointments/:id
+```
+
+---
+
+# 🐳 Running with Docker
+
+Clone the repository
+
+```bash
+git clone <repository-url>
+cd amrutam
+```
+
+Start the complete application stack
+
 ```bash
 docker-compose up --build -d
 ```
-Access the application at `http://localhost`.
+
+Services started:
+
+- PostgreSQL
+- Redis
+- Backend API
+- Frontend (Nginx)
+
+Application:
+
+```
+http://localhost
+```
+
+---
+
+# 💻 Local Development
+
+## Backend
+
+```bash
+cd backend
+
+cp .env.example .env
+
+npm install
+
+npx prisma migrate dev
+
+npx prisma generate
+
+npm run dev
+```
+
+---
+
+## Frontend
+
+```bash
+cd frontend
+
+npm install
+
+npm run dev
+```
+
+---
+
+# 📦 Environment Variables
+
+Example
+
+```
+DATABASE_URL=
+
+JWT_SECRET=
+
+REDIS_URL=
+
+PORT=
+```
+
+---
+
+# ⚡ Engineering Decisions
+
+This project was designed to demonstrate production-ready backend engineering practices rather than simply implementing CRUD operations.
+
+Key design considerations include:
+
+- Concurrent-safe appointment booking using PostgreSQL row locking.
+- Idempotent booking requests to prevent duplicate appointments.
+- Reservation timeout management with BullMQ workers.
+- Modular backend architecture for maintainability.
+- Secure authentication using JWT and bcrypt.
+- Validation using Zod to ensure API reliability.
+- Structured logging with correlation IDs for easier debugging.
+
+---
+
+# 📸 Screenshots
+
+> Add screenshots here.
+
+- Login Page
+- Patient Dashboard
+- Doctor Dashboard
+- Appointment Booking
+- Admin Panel
+
+---
+
+# 🚧 Future Improvements
+
+- Video Consultation
+- Payment Gateway Integration
+- Push Notifications
+- Email Notifications
+- CI/CD Pipeline
+- Kubernetes Deployment
+- Monitoring with Prometheus & Grafana
+- WebSocket Real-Time Updates
+
+---
+
+# 👨‍💻 Author
+
+**Deepanshu Yadav**
+
+- GitHub: https://github.com/DeepanshuAI
+- LinkedIn: https://linkedin.com/in/deepanshu-yadav-484a82270
+- Portfolio: https://portfolio-xi-ecru-y3h6r854d4.vercel.app
+
+---
+
+## ⭐ If you found this project useful, consider giving it a star!
